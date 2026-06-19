@@ -1,0 +1,3 @@
+include/env.h
+.pio/
+.vscode/

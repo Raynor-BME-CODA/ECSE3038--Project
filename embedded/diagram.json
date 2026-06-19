@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "ECSE3038 Project",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ds18b20", "id": "temp", "top": -90, "left": 210, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": 120, "left": 220, "attrs": {} },
+    { "type": "wokwi-led", "id": "fan", "top": -80, "left": -130, "attrs": { "color": "blue", "label": "Fan" } },
+    { "type": "wokwi-led", "id": "light", "top": 30, "left": -130, "attrs": { "color": "yellow", "label": "Light" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -45, "left": 150, "attrs": { "value": "4700" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": -45, "left": -80, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 65, "left": -80, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "temp:VCC", "esp:3V3", "red", [] ],
+    [ "temp:GND", "esp:GND.1", "black", [] ],
+    [ "temp:DQ", "esp:D4", "green", [] ],
+    [ "r1:1", "temp:DQ", "green", [] ],
+    [ "r1:2", "temp:VCC", "red", [] ],
+
+    [ "pir:VCC", "esp:5V", "red", [] ],
+    [ "pir:GND", "esp:GND.2", "black", [] ],
+    [ "pir:OUT", "esp:D13", "green", [] ],
+
+    [ "fan:A", "r2:1", "blue", [] ],
+    [ "r2:2", "esp:D26", "blue", [] ],
+    [ "fan:C", "esp:GND.1", "black", [] ],
+
+    [ "light:A", "r3:1", "gold", [] ],
+    [ "r3:2", "esp:D27", "gold", [] ],
+    [ "light:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
